@@ -1,0 +1,79 @@
+@font-face{font-family:Oswald;src:url(fonts/oswald.ttf);font-display:swap}
+@font-face{font-family:Roboto;src:url(fonts/roboto.ttf);font-display:swap}
+:root{--sun:#ffd21f;--cream:#fff6d8;--plum:#3e1268;--night:#24083f;--grape:#a83cff;--wine:#a83a6e;--orange:#ff8a34}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plum);color:var(--cream);font:400 1.125rem/1.6 Roboto,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;max-width:34em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:4px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+.hero{position:relative;min-height:min(100svh,62vw);background:#ffc93f url(img/jungle.webp) center bottom/cover;overflow:hidden;display:grid;align-items:center}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--plum)}
+.hero .wrap{position:relative;z-index:2;padding-block:4rem 7rem}
+.hero .side{width:min(46%,560px)}
+.logo{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px #46105a55)}
+.hero p{font:400 clamp(1.35rem,2.1vw,1.9rem)/1.25 Oswald,Impact,sans-serif;color:var(--night);margin-top:1.6rem}
+.tag{display:inline-block;margin-top:1.4rem;padding:.7rem 1.25rem;border-radius:999px;background:var(--plum);color:var(--sun);font:400 1.15rem/1.2 Oswald,Impact,sans-serif}
+.flyer{position:absolute;z-index:1;right:max(-3vw,calc(50% - 760px));top:9%;width:min(56vw,900px);height:auto;transform-origin:55% 45%;animation:glide 7s ease-in-out infinite alternate}
+@keyframes glide{from{transform:translateY(-1.2%) rotate(-2deg)}to{transform:translateY(2.4%) rotate(2.5deg)}}
+
+.move{padding-block:clamp(4rem,9vw,7.5rem) 0}
+.move .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem)}
+.move h2{font-size:clamp(2.6rem,6.4vw,5.4rem);color:var(--sun)}
+.move .text{padding-bottom:clamp(4rem,9vw,7.5rem)}
+.move .text p{margin-top:1.4rem;font-size:1.25rem}
+.hang{position:relative;margin-top:calc(-1*clamp(4rem,9vw,7.5rem) - 2.2rem);justify-self:center;width:min(100%,430px);height:auto;z-index:3;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+
+.mode{padding-block:clamp(3rem,6.5vw,5.5rem)}
+.mode .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem clamp(2rem,6vw,6rem);align-items:center}
+.mode h2{font-size:clamp(3.2rem,10vw,8.5rem);line-height:.98}
+.mode p{font-size:1.25rem}
+.mode img{grid-column:1/-1;width:100%;height:auto;border-radius:18px;display:block;margin-top:1rem}
+.extract{background:var(--sun);color:var(--night)}
+.pit{background:var(--wine)}
+.infection{background:var(--night)}.infection h2{color:#ff5fa8}
+.gungame{background:var(--orange);color:var(--night)}
+
+.more{padding-block:clamp(4rem,9vw,7.5rem)}
+.more .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(2rem,6vw,6rem)}
+.more h2{font-size:clamp(2.2rem,4.6vw,3.6rem);color:var(--sun);margin-bottom:1rem}
+.more p+p{margin-top:1rem}
+
+footer{background:var(--night);padding-block:3.5rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between}
+footer img{width:170px;height:auto;display:block}
+footer nav{display:flex;flex-wrap:wrap;gap:.4rem 2rem}
+footer nav a{display:inline-block;padding:.65rem 0}
+footer .social{font:400 1.35rem/1.2 Oswald,Impact,sans-serif;color:var(--sun)}
+footer small{flex-basis:100%;font-size:1rem;color:#d9c3ef}
+
+.policy header{background:var(--sun);color:var(--night);padding-block:2rem 3rem}
+.policy header img{width:190px;height:auto;display:block;margin-bottom:2.2rem}
+.policy h1{font-size:clamp(2.6rem,7vw,4.6rem)}
+.policy header p{margin-top:.8rem}
+.policy main{padding-block:3rem 5rem}
+.policy .wrap{max-width:760px}
+.policy main p{max-width:none}
+.policy h2{font-size:1.9rem;color:var(--sun);margin:3rem 0 .8rem}
+.policy h2:first-child{margin-top:0}
+.policy main p+p{margin-top:1rem}
+.policy ul{margin:1rem 0;padding-left:1.3rem}
+.policy li{margin-bottom:.7rem}
+.policy strong{color:var(--sun);font-weight:400}
+
+@media (max-width:760px){
+ .hero{min-height:0;background-image:url(img/jungle-phone.webp);align-items:start}
+ .hero .wrap{padding-block:2.2rem 7.5rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+ .hero .side{width:min(88%,430px)}
+ .flyer{position:static;width:100%;max-width:none;margin:2.4rem 0 -2.4rem;order:-1}
+ .move .wrap,.mode .wrap,.more .wrap{grid-template-columns:minmax(0,1fr)}
+ .move .text{padding-bottom:0}
+ .move{padding-block:3.5rem 4rem}
+ .hang{margin-top:0;width:min(74%,300px)}
+ footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flyer,.hang{animation:none}}
